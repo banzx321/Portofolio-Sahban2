@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sahban Nurizzky Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-follow" id="bgFollow"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Sahban Nurizzky, kembali ke atas">Banz<span>.</span></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#work">Karya</a>
+      <a href="#about">Tentang</a>
+      <a href="#contact" class="pill">Hubungi</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero intro" id="top">
+    <div class="wrap hero-grid">
+     <div class="hero-text">
+      <p class="label status fade" style="--d:0ms"><span class="dot"></span>Web Developer · Garut · tersedia mulai Januari 2027</p>
+      <h1>
+        <span class="line"><span>Portfolio Sahban</span></span>
+        <span class="line"><span>Si tampan dan jenius</span></span>
+        <span class="line"><span class="grad">sayang nya jomblo.</span></span>
+      </h1>
+      <p class="hero-sub fade">Saya sahban, frontend engineer yang membangun produk web dengan Next.js dan TypeScript. Fokus saya: performa yang terukur, detail visual, dan motion yang membantu pengguna, bukan mengganggu.</p>
+      <div class="cta fade" style="--d:420ms">
+        <a href="#work" class="btn primary">Lihat karya
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
+        <a href="#contact" class="btn">Hubungi saya</a>
+      </div>
+      <div class="hero-meta fade" style="--d:540ms">
+        <div><b>6 tahun</b><span class="label">berlajar frontend</span></div>
+        <div><b>13+</b><span class="label">produk dirilis</span></div>
+        <div><b>98</b><span class="label">rata-rata skor Lighthouse</span></div>
+      </div>
+     </div>
+      <figure class="photo fade" style="--d:200ms">
+        <div class="photo-frame" data-speed="0.08">
+          <!-- Ganti src dengan foto Anda (rasio 4:5, misalnya 800x1000 px) -->
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231d1a33'/%3E%3Cstop offset='1' stop-color='%230e1220'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23363059'/%3E%3Cstop offset='1' stop-color='%231c2340'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23g)'/%3E%3Ccircle cx='200' cy='190' r='78' fill='url(%23s)'/%3E%3Cpath d='M50 500c8-120 74-190 150-190s142 70 150 190z' fill='url(%23s)'/%3E%3C/svg%3E" alt="Sahban Nurizkky" width="800" height="1000">
+        </div>
+        <figcaption class="photo-chip" data-speed="0.18"><span class="label">Sedang mengerjakan</span><b>Dompetin Business</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="label">Karya pilihan · 2024–2026</p>
+          <h2 id="work-title">Proyek yang bakal saya kembangkan</h2>
+        </div>
+        <p>Empat studi kasus contoh. Klik kartu untuk melihat masalah, peran, dan hasilnya.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec about" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <figure class="portrait reveal" style="margin:0">
+        <img src="foto-about.jpg" alt="Sahban Nurizkki" style="width:100%;height:100%;object-fit:cover">
+        <figcaption class="label cap"></figcaption>
+      </figure>
+      <div class="about-copy">
+        <div class="reveal">
+          <p class="label">Tentang</p>
+          <h2 id="about-title" style="font-size:clamp(32px,4.4vw,48px);margin:10px 0 28px">Teknik yang rapi, rasa desain yang tajam</h2>
+          <p class="lead">Saya menjembatani desainer dan engineer: mengubah file Figma menjadi produk yang terasa cepat di HP murah sekalipun.</p>
+          <p>Dua tahun terakhir saya bejar design website system, dan performa, lalu memastikan semuanya tetap mudah dikembangkan tim.</p>
+          <p>Di luar pekerjaan, saya menulis tentang animasi web yang aksesibel dan mengajar kelas React untuk pemula.</p>
+        </div>
+        <div class="skills reveal">
+          <div><h3>Frontend</h3><ul><li>Next.js, React</li><li>TypeScript</li><li>Tailwind CSS</li></ul></div>
+          <div><h3>Desain</h3><ul><li>Figma</li><li>Design system</li><li>Motion UI</li></ul></div>
+          <div><h3>Alat</h3><ul><li>Vercel</li><li>Playwright</li><li>Storybook</li></ul></div>
+        </div>
+        <div class="timeline reveal" id="timeline">
+          <span class="progress" id="tlProgress" aria-hidden="true"></span>
+          <div class="tl-item"><p class="yr">2023 – sekarang</p><h3>SMPN2 CIKAJANG · Sekolah tertinggi saat ini</h3><p>mempelajari ilmu pengetahuan dan dasar teknik informatika.</p></div>
+          <div class="tl-item"><p class="yr">2015 – 2023</p><h3>Sdn 3 Cibodad </h3><p> mempelajari dasar semua ilmu.</p></div>
+          <div class="tl-item"><p class="yr">2014 – 2015</p><h3>Tk Ra albajuri</h3><p>pasti kalian tau.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="label reveal">Kontak</p>
+      <h2 id="contact-title" class="reveal">Punya proyek atau posisi yang cocok? Mari bicara.</h2>
+      <div class="email-row reveal">
+        <span class="email" id="email">nurizkisahban5@gmail.com</span>
+        <button class="btn primary magnetic" id="copyBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Salin email
+        </button>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+      <div class="socials reveal">
+        <a class="pill" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="pill" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="pill" href="https://dribbble.com/" target="_blank" rel="noopener">Dribbble ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="label">© 2026 Sahban Nurizkky</span>
+    <span class="label" id="clock">Garut, WIB</span>
+    <a href="#top" class="label">Kembali ke atas ↑</a>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle" data-lenis-prevent>
+  <button class="close" id="dlgClose" type="button" aria-label="Tutup">✕</button>
+  <div class="dlg-thumb" id="dlgThumb"></div>
+  <div class="dlg-body">
+    <div>
+      <p class="label" id="dlgMeta"></p>
+      <h2 id="dlgTitle" style="margin-top:6px"></h2>
+    </div>
+    <dl>
+      <dt>Masalah</dt><dd id="dlgProblem"></dd>
+      <dt>Peran</dt><dd id="dlgRole"></dd>
+      <dt>Proses</dt><dd id="dlgProcess"></dd>
+    </dl>
+    <div class="results" id="dlgResults"></div>
+    <p class="label">Contoh studi kasus. Ganti dengan proyek Anda sendiri.</p>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
