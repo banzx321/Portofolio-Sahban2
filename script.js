@@ -1,189 +1,259 @@
-// Data proyek contoh. Item pertama tampil sebagai proyek featured.
-const projects = [
-  { title: "Dompetin Business", role: "Lead Frontend", year: 2026, tags: ["Next.js", "TypeScript", "Motion"],
-    hue: [258, 190], kind: "chart",
-    sum: "Dashboard keuangan untuk 12.000 UMKM, dibangun ulang dari SPA lama ke Next.js.",
-    problem: "Dashboard lama butuh 7 detik untuk tampil di HP kelas menengah, dan banyak pengguna berhenti sebelum melihat saldo.",
-    process: "Memecah bundle per rute, memindahkan grafik ke server rendering, dan membuat design system 40 komponen bersama tim desain.",
-    results: [["7,1 → 1,9 dtk", "waktu muat di 4G"], ["+23%", "pengguna aktif mingguan"], ["40", "komponen design system"]] },
-  { title: "Kampanye Tenun Garut", role: "Frontend & Motion", year: 2025, tags: ["Astro", "GSAP"],
-    hue: [330, 260], kind: "hero",
-    sum: "Situs cerita interaktif untuk koperasi penenun.",
-    problem: "Koperasi ingin menceritakan proses tenun kepada pembeli kota tanpa video berat.",
-    process: "Ilustrasi SVG beranimasi saat di-scroll, gambar lazy-load, dan versi tanpa animasi untuk pengguna reduce motion.",
-    results: [["1,2 MB", "ukuran halaman total"], ["3 menit", "rata-rata waktu baca"]] },
-  { title: "Antre.id", role: "UI Engineer", year: 2025, tags: ["React", "PWA"],
-    hue: [190, 160], kind: "list",
-    sum: "Aplikasi antrean puskesmas yang tetap jalan saat sinyal hilang.",
-    problem: "Pasien harus menunggu di lokasi karena tidak tahu kapan gilirannya.",
-    process: "PWA offline-first dengan notifikasi giliran dan antarmuka huruf besar untuk lansia.",
-    results: [["-38%", "waktu tunggu di lokasi"], ["4,8", "rating pengguna"]] },
-  { title: "Rupa Design System", role: "Frontend", year: 2024, tags: ["Storybook", "Tailwind"],
-    hue: [40, 330], kind: "grid",
-    sum: "Komponen dan token bersama untuk 3 tim produk.",
-    problem: "Tiga tim membuat tombol, form, dan warna masing-masing sehingga produk terasa tidak konsisten.",
-    process: "Audit UI, token warna dan spasi, dokumentasi Storybook, serta tes visual otomatis.",
-    results: [["-60%", "CSS duplikat"], ["2×", "kecepatan membuat halaman baru"]] },
+// Ubah data Anda di sini
+const PROFIL = {
+  nama: "Nama Anda",
+  peran: "UI/UX Designer & Creative Thinker",
+  email: "halo@namaanda.com",
+  website: "namaanda.com",
+  lokasi: "Indonesia · kerja remote",
+};
+
+document.documentElement.classList.add("js");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (id) => document.getElementById(id);
+
+// Isi profil
+(() => {
+  const parts = PROFIL.nama.trim().split(/\s+/);
+  const half = Math.ceil(parts.length / 2);
+  $("nameEl").innerHTML = "";
+  $("nameEl").append(parts.slice(0, half).join(" "), document.createElement("br"), parts.slice(half).join(" "));
+  $("roleEl").textContent = PROFIL.peran;
+  $("emailEl").textContent = PROFIL.email;
+  $("webEl").textContent = PROFIL.website;
+  $("locEl").textContent = PROFIL.lokasi;
+  $("footName").textContent = PROFIL.nama;
+  $("ctaEl").href = "mailto:" + PROFIL.email + "?subject=Diskusi%20proyek";
+  const initials = parts.map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+  $("mark").innerHTML = "";
+  $("mark").append(initials[0] || "", document.createElement("i"), initials[1] || "");
+})();
+
+// Foto profil: dipilih sendiri, disimpan di browser ini saja
+(() => {
+  const img = $("photoImg"), empty = $("emptyPhoto");
+  const show = (src) => { img.src = src; img.hidden = false; empty.hidden = true; };
+  try { const s = localStorage.getItem("foto"); if (s) show(s); } catch (e) {}
+  $("photo").addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      // perkecil agar muat di penyimpanan browser
+      const im = new Image();
+      im.onload = () => {
+        const c = document.createElement("canvas"), s = 600 / Math.max(im.width, im.height);
+        c.width = im.width * Math.min(1, s); c.height = im.height * Math.min(1, s);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        const url = c.toDataURL("image/jpeg", .85);
+        show(url);
+        try { localStorage.setItem("foto", url); } catch (e) {}
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(f);
+  });
+})();
+
+// Salin email
+$("copyBtn").addEventListener("click", async () => {
+  const b = $("copyBtn");
+  try { await navigator.clipboard.writeText(PROFIL.email); b.textContent = "Tersalin"; }
+  catch (e) { getSelection().selectAllChildren($("emailEl")); b.textContent = "Tekan Ctrl+C"; }
+  setTimeout(() => (b.textContent = "Salin"), 1800);
+});
+
+// Muncul perlahan 0.5 detik saat di-scroll
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".reveal").forEach((el, i) => {
+  el.style.transitionDelay = (el.closest(".hero") ? i * 0.08 : 0) + "s";
+  io.observe(el);
+});
+
+// Efek cahaya putih di titik klik
+addEventListener("pointerdown", (e) => {
+  const f = document.createElement("div");
+  f.className = "flash"; f.style.left = e.clientX + "px"; f.style.top = e.clientY + "px";
+  document.body.appendChild(f);
+  f.addEventListener("animationend", () => f.remove());
+});
+
+// Smooth scroll (Lenis) + parallax
+let sy = 0;
+let lenis = null;
+if (!reduce && window.Lenis) {
+  lenis = new Lenis({ lerp: 0.08, smoothWheel: true, anchors: true });
+  lenis.on("scroll", (e) => (sy = e.scroll));
+} else {
+  addEventListener("scroll", () => (sy = window.scrollY), { passive: true });
+  if (!reduce) document.documentElement.style.scrollBehavior = "smooth";
+}
+const layers = [...document.querySelectorAll("[data-speed]")];
+function parallax() {
+  const vh = innerHeight;
+  for (const el of layers) {
+    const r = el.parentElement.getBoundingClientRect();
+    const d = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.speed);
+    el.style.translate = "0 " + d.toFixed(1) + "px";
+  }
+}
+
+// Langit dengan elang sungguhan (dirender detail) dan efek cahaya emas mahal
+const sky = $("sky"), ctx = sky.getContext("2d");
+let W, H, DPR;
+function resize() {
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  sky.width = W * DPR; sky.height = H * DPR;
+}
+resize(); addEventListener("resize", resize);
+
+// Partikel debu emas / kemewahan latar belakang
+const particles = Array.from({ length: 35 }, () => ({
+  x: Math.random(),
+  y: Math.random(),
+  size: Math.random() * 2.2 + 0.5,
+  speedY: (Math.random() * 0.02 + 0.005) * 0.2,
+  alpha: Math.random() * 0.7 + 0.2
+}));
+
+const eagles = [
+  { depth: 1.0, y: 0.30, speed: 0.045, phase: 0, x: 0.15 },
+  { depth: 0.5, y: 0.18, speed: 0.03, phase: 2, x: 0.6 },
+  { depth: 0.32, y: 0.62, speed: 0.022, phase: 4, x: 0.85 },
 ];
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function eagle(x, y, s, flap, tilt) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.scale(s, s);
+  
+  // Efek kilau / aura mewah di sekitar elang
+  const glow = ctx.createRadialGradient(0, 0, 10, 0, 0, 70);
+  glow.addColorStop(0, "rgba(228, 178, 92, 0.25)");
+  glow.addColorStop(1, "rgba(228, 178, 92, 0)");
+  ctx.fillStyle = glow;
+  ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.fill();
 
-function mock(p) {
-  const [a, b] = p.hue;
-  const bg = `background: radial-gradient(70% 90% at 20% 10%, hsl(${a} 80% 62% / .55), transparent 60%), radial-gradient(60% 80% at 90% 30%, hsl(${b} 80% 55% / .45), transparent 60%), #111116;`;
-  const inner = {
-    chart: `<div class="stack"><div></div><div class="hl"></div><div></div></div><div class="chart"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 42 L14 36 L28 38 L42 26 L56 29 L70 16 L84 19 L100 6" fill="none" stroke="hsl(${b} 85% 65%)" stroke-width="1.4" vector-effect="non-scaling-stroke"/><path d="M0 42 L14 36 L28 38 L42 26 L56 29 L70 16 L84 19 L100 6 V50 H0Z" fill="hsl(${a} 80% 62% / .18)"/></svg></div>`,
-    hero: `<div class="hl" style="grid-column:1/-1"></div><div></div><div></div>`,
-    list: `<div class="stack"><div class="hl"></div><div></div></div><div class="stack"><div></div><div></div><div></div><div></div></div>`,
-    grid: `<div class="stack"><div></div><div></div><div></div></div><div class="stack" style="grid-template-columns:1fr 1fr"><div class="hl"></div><div></div><div></div><div></div></div>`,
-  }[p.kind];
-  return `<div class="thumb-inner" style="${bg}"><div class="mock" data-speed="0.06"><div class="bar"><i></i><i></i><i></i></div><div class="ui">${inner}</div></div></div>`;
+  const wing = (f, isFar) => {
+    const tipX = -32, tipY = -92 * f;
+    // Gradien sayap realistis dengan sentuhan kilau emas
+    const wingGrad = ctx.createLinearGradient(0, 0, tipX, tipY);
+    wingGrad.addColorStop(0, isFar ? "#2a1d12" : "#4a321e");
+    wingGrad.addColorStop(0.6, isFar ? "#1a120b" : "#322214");
+    wingGrad.addColorStop(1, "#d29a3a"); // Ujung sayap beraksen emas mulia
+
+    ctx.fillStyle = wingGrad; 
+    ctx.beginPath();
+    ctx.moveTo(14, -4);
+    ctx.bezierCurveTo(8, -32 * f - 8, -6, tipY * 0.9, tipX, tipY);
+    for (let i = 0; i < 6; i++) { 
+      const a = i / 5;
+      ctx.lineTo(tipX - 16 + a * 6, tipY + (8 + a * 10) * Math.sign(f || 1));
+      ctx.lineTo(tipX - 4 + a * 8, tipY + (14 + a * 12) * Math.sign(f || 1));
+    }
+    ctx.bezierCurveTo(-24, -22 * f, -14, 0, -10, 2);
+    ctx.closePath(); ctx.fill();
+  };
+
+  wing(flap * 0.82 - 0.06, true);
+
+  // Ekor elang berlapis dengan ujung putih mulia
+  const tailGrad = ctx.createLinearGradient(-34, 0, -62, 0);
+  tailGrad.addColorStop(0, "#3a2818");
+  tailGrad.addColorStop(0.7, "#f0e6d6");
+  ctx.fillStyle = tailGrad; 
+  ctx.beginPath();
+  ctx.moveTo(-34, -4); ctx.lineTo(-62, -12); ctx.quadraticCurveTo(-66, 0, -62, 12); ctx.lineTo(-34, 5); ctx.fill();
+
+  // Badan elang dengan tekstur tebal dan bercahaya
+  const bodyGrad = ctx.createRadialGradient(0, 0, 5, 0, 0, 38);
+  bodyGrad.addColorStop(0, "#5a3d24");
+  bodyGrad.addColorStop(1, "#18120b");
+  ctx.fillStyle = bodyGrad; 
+  ctx.beginPath(); ctx.ellipse(0, 0, 40, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+  // Kepala putih megah (khas elang botak/gagah)
+  ctx.fillStyle = "#ffffff"; 
+  ctx.beginPath(); ctx.ellipse(36, -3, 14, 10, -0.2, 0, Math.PI * 2); ctx.fill();
+
+  // Mata tajam berkilau emas
+  ctx.fillStyle = "#d29a3a";
+  ctx.beginPath(); ctx.arc(38, -5, 2.2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.arc(38.5, -5.5, 0.8, 0, Math.PI * 2); ctx.fill();
+
+  // Paruh kait emas melengkung mewah
+  const beakGrad = ctx.createLinearGradient(46, -7, 60, 2);
+  beakGrad.addColorStop(0, "#f3c662");
+  beakGrad.addColorStop(1, "#c28723");
+  ctx.fillStyle = beakGrad; 
+  ctx.beginPath(); 
+  ctx.moveTo(46, -7); 
+  ctx.quadraticCurveTo(62, -6, 59, 3); 
+  ctx.lineTo(47, 0); 
+  ctx.fill();
+
+  // Ujung paruh tajam gelap
+  ctx.fillStyle = "#2a1c11"; ctx.beginPath(); ctx.arc(41, -5, 1.5, 0, Math.PI * 2); ctx.fill();
+
+  wing(flap, false);
+  ctx.restore();
 }
 
-const arrow = `<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(50, now - last) / 1000; last = now;
+  if (lenis) lenis.raf(now);
+  parallax();
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
 
-document.getElementById("grid").innerHTML = projects.map((p, i) => `
-  <article class="card reveal${i === 0 ? " featured" : ""}" style="--d:${Math.min(i, 3) * 80}ms">
-    <button class="card-btn" type="button" data-i="${i}" aria-label="Buka studi kasus ${esc(p.title)}">
-      <div class="thumb">${mock(p)}</div>
-      <div class="card-body">
-        <div>
-          <h3>${esc(p.title)}</h3>
-          <p class="meta">${esc(p.role)} · ${p.year}</p>
-          ${i === 0 ? `<p class="sum">${esc(p.sum)}</p>` : ""}
-          <ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-        </div>
-        ${arrow}
-      </div>
-    </button>
-  </article>`).join("");
+  // Render latar belakang gradasi mewah & vignette
+  const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 50, W / 2, H / 2, Math.max(W, H) * 0.8);
+  bgGrad.addColorStop(0, "#1c140e");
+  bgGrad.addColorStop(0.5, "#14100c");
+  bgGrad.addColorStop(1, "#0a0705");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
 
-// Spotlight kartu: posisi kursor ke CSS var, tanpa render ulang
-document.querySelectorAll(".card-btn").forEach(el => {
-  el.addEventListener("pointermove", e => {
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--x", `${e.clientX - r.left}px`);
-    el.style.setProperty("--y", `${e.clientY - r.top}px`);
-  });
-});
-
-// Dialog studi kasus
-const dlg = document.getElementById("dlg");
-document.getElementById("grid").addEventListener("click", e => {
-  const btn = e.target.closest(".card-btn");
-  if (!btn) return;
-  const p = projects[+btn.dataset.i];
-  document.getElementById("dlgThumb").innerHTML = mock(p);
-  document.getElementById("dlgMeta").textContent = `${p.role} · ${p.year} · ${p.tags.join(", ")}`;
-  document.getElementById("dlgTitle").textContent = p.title;
-  document.getElementById("dlgProblem").textContent = p.problem;
-  document.getElementById("dlgRole").textContent = p.role + ". " + p.sum;
-  document.getElementById("dlgProcess").textContent = p.process;
-  document.getElementById("dlgResults").innerHTML = p.results.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
-  dlg.showModal();
-  lenis?.stop();
-});
-document.getElementById("dlgClose").addEventListener("click", () => dlg.close());
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener("close", () => lenis?.start());
-
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-// Smooth scroll (Lenis); kalau CDN gagal dimuat, scroll bawaan tetap jalan
-let lenis = null;
-if (!reduced && window.Lenis) {
-  lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
-  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
-  requestAnimationFrame(raf);
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
-    const target = document.querySelector(a.getAttribute("href"));
-    if (!target) return;
-    e.preventDefault();
-    lenis.scrollTo(target, { offset: target.id === "top" ? 0 : -64 });
-  }));
-}
-
-const par = [...document.querySelectorAll("[data-speed]")];
-const blobs = [...document.querySelectorAll(".blob")];
-
-// Reveal: hanya elemen yang awalnya di bawah layar disembunyikan, jadi tampilan awal selalu lengkap
-if (!reduced && "IntersectionObserver" in window) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      en.target.classList.add("shown");
-      en.target.classList.remove("pending");
-      io.unobserve(en.target);
-    });
-  }, { rootMargin: "0px 0px -60px 0px" });
-  document.querySelectorAll(".reveal").forEach(el => {
-    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pending"); io.observe(el); }
-  });
-}
-
-// Navbar: latar solid setelah 80px, sembunyi saat scroll turun
-const nav = document.getElementById("nav");
-const tl = document.getElementById("timeline");
-const tlProgress = document.getElementById("tlProgress");
-let lastY = scrollY, ticking = false;
-function onScroll() {
-  const y = scrollY;
-  nav.classList.toggle("solid", y > 80);
-  nav.classList.toggle("hide", y > lastY && y > 160 && !nav.contains(document.activeElement));
-  lastY = y;
-  if (!reduced) {
-    const r = tl.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / r.height));
-    tlProgress.style.setProperty("--p", p.toFixed(3));
-    // parallax: elemen bergeser sebanding jaraknya dari tengah layar (diukur dari induk agar tidak memantul)
-    const vh = innerHeight;
-    par.forEach(el => {
-      const pr = el.parentElement.getBoundingClientRect();
-      if (pr.bottom < -200 || pr.top > vh + 200) return;
-      el.style.setProperty("--py", ((pr.top + pr.height / 2 - vh / 2) * -el.dataset.speed).toFixed(1) + "px");
-    });
-    // latar berayun pelan mengikuti scroll, tetap di dalam layar
-    blobs.forEach((b, i) => {
-      const k = y / (700 + i * 250);
-      b.style.translate = `${(Math.cos(k + i) * 6).toFixed(2)}vw ${(Math.sin(k + i * 2) * 8).toFixed(2)}vh`;
-    });
+  // Render partikel debu emas mengambang (efek mahal)
+  for (const p of particles) {
+    p.y -= p.speedY * dt * 15;
+    if (p.y < 0) p.y = 1;
+    const px = p.x * W;
+    const py = (p.y * H - sy * 0.05) % H;
+    ctx.fillStyle = `rgba(228, 178, 92, ${p.alpha * 0.6})`;
+    ctx.beginPath();
+    ctx.arc(px, py < 0 ? py + H : py, p.size, 0, Math.PI * 2);
+    ctx.fill();
   }
-  ticking = false;
-}
-addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-onScroll();
 
-// Aurora sedikit mengikuti kursor dan tombol magnetik (hanya mouse)
-if (finePointer && !reduced) {
-  const follow = document.getElementById("bgFollow");
-  document.addEventListener("pointermove", e => {
-    const dx = (e.clientX / innerWidth - 0.5) * 36, dy = (e.clientY / innerHeight - 0.5) * 24;
-    follow.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-  });
-  document.querySelectorAll(".magnetic").forEach(el => {
-    el.addEventListener("pointermove", e => {
-      const r = el.getBoundingClientRect();
-      const dx = (e.clientX - r.left - r.width / 2) / r.width * 16, dy = (e.clientY - r.top - r.height / 2) / r.height * 12;
-      el.style.transform = `translate(${dx}px, ${dy}px)`;
-    });
-    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
-  });
+  const t = now / 1000;
+  for (const e of eagles) {
+    if (!reduce) e.x += e.speed * dt * (W < 600 ? 1.4 : 1);
+    if (e.x > 1.25) { e.x = -0.25; e.y = 0.12 + Math.random() * 0.55; }
+    const s = Math.max(0.5, Math.min(W, 1400) / 900) * 1.5 * e.depth;
+    const cycle = (t * 0.35 + e.phase) % 3;
+    const flap = reduce ? 0.35 : cycle < 1.2 ? Math.sin(cycle * Math.PI * 4.2) : 0.32 + Math.sin(t * 1.3 + e.phase) * 0.06;
+    const bob = Math.sin(t * 0.7 + e.phase) * 14 * e.depth;
+    const px = e.x * W, py = e.y * H + bob - sy * 0.15 * e.depth % (H * 1.4);
+    ctx.globalAlpha = 0.5 + e.depth * 0.5;
+    eagle(px, (py + H * 1.4) % (H * 1.4) - H * 0.2, s, flap, Math.sin(t * 0.5 + e.phase) * 0.06);
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(frame);
 }
+requestAnimationFrame(frame);
 
-// Salin email; jika clipboard ditolak, pilih teksnya agar bisa disalin manual
-const toast = document.getElementById("toast");
-let toastTimer;
-document.getElementById("copyBtn").addEventListener("click", () => {
-  const email = document.getElementById("email");
-  const say = msg => { toast.innerHTML = `<span>${msg}</span>`; clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.textContent = "", 2600); };
-  const selectIt = () => { const r = document.createRange(); r.selectNodeContents(email); const s = getSelection(); s.removeAllRanges(); s.addRange(r); say("Email sudah dipilih. Tekan Ctrl+C atau Salin."); };
-  if (!navigator.clipboard) return selectIt();
-  navigator.clipboard.writeText(email.textContent).then(() => say("Email disalin ✓"), selectIt);
+// Tekstur bulu tipis di kartu coming soon
+document.querySelectorAll(".feather").forEach((c, k) => {
+  const r = c.getBoundingClientRect(), g = c.getContext("2d");
+  c.width = r.width * 2; c.height = r.height * 2; g.scale(2, 2);
+  g.strokeStyle = "rgba(210,154,58,.22)"; g.lineWidth = 1;
+  const cx = r.width * (0.3 + k * 0.2), cy = r.height * 1.1;
+  for (let i = 0; i < 26; i++) {
+    const a = -Math.PI * (0.15 + i / 34);
+    g.beginPath(); g.moveTo(cx, cy);
+    g.quadraticCurveTo(cx + Math.cos(a + 0.3) * r.height * 0.6, cy + Math.sin(a + 0.3) * r.height * 0.6, cx + Math.cos(a) * r.height * 1.1, cy + Math.sin(a) * r.height * 1.1);
+    g.stroke();
+  }
 });
-
-// Jam lokal WIB di footer
-const clock = document.getElementById("clock");
-const fmt = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" });
-const tick = () => { clock.textContent = `Bandung · ${fmt.format(new Date())} WIB`; };
-tick(); setInterval(tick, 30000);
