@@ -13,115 +13,169 @@
 
   <canvas id="sky" aria-hidden="true"></canvas>
 
-  <main>
-    <div class="wrap">
-      <header class="top">
-        <span class="label">Merancang pengalaman digital<br>yang bermakna</span>
-        <a class="mark" href="#top" id="mark" aria-label="Kembali ke atas">N<i></i>A</a>
-        <span class="label">Portofolio<br>2026</span>
-      </header>
+  <header class="top wrap">
+    <span class="label">Merancang pengalaman digital<br>yang bermakna</span>
+    <a class="mark" href="#slide-0" id="mark" data-slide="0" aria-label="Kembali ke awal">N<i></i>A</a>
+    <nav class="nav-tabs" aria-label="Navigasi bagian">
+      <button type="button" class="tab-btn active" data-slide="0">01 Profil</button>
+      <button type="button" class="tab-btn" data-slide="1">02 Proyek</button>
+      <button type="button" class="tab-btn" data-slide="2">03 Keahlian</button>
+      <button type="button" class="tab-btn" data-slide="3">04 Kontak</button>
+    </nav>
+  </header>
 
-      <section class="hero" id="top">
-        <div data-speed="-0.08">
-          <h1 class="name reveal" id="nameEl">Nama<br>Anda</h1>
-          <p class="role reveal" id="roleEl">UI/UX Designer &amp; Creative Thinker</p>
-          <p class="intro reveal">Saya merancang produk digital yang indah, mudah dipakai, dan dibuat dengan tujuan yang jelas. Sekarang menerima proyek pertama dengan slot terbatas.</p>
-          <div class="actions reveal">
-            <a class="btn btn-primary" href="#kontak">Diskusikan proyek Anda
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-ghost" href="#proyek">Lihat proyek</a>
+  <main class="slider-viewport" id="viewport">
+    <div class="slider-track" id="track">
+
+      <!-- SLIDE 1: PROFIL -->
+      <section class="slide active" data-index="0">
+        <div class="slide-inner wrap">
+          <div class="story-card">
+            <label class="photo-9-16" for="photo-0">
+              <img id="img-0" alt="Foto Profil" hidden>
+              <div class="empty-photo" id="empty-0">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1.5-2.5 3.5-3.5 5-3.5s3.5 1 5 3.5"/></svg>
+                <span>Klik pasang foto 9:16<br>(Profil)</span>
+              </div>
+              <input type="file" id="photo-0" class="photo-input" data-slot="0" accept="image/*">
+            </label>
+
+            <div class="overlay-content">
+              <span class="badge smooth-item" style="--d:1">PORTOFOLIO 2026</span>
+              <h1 class="name smooth-item" id="nameEl" style="--d:2">Nama<br>Anda</h1>
+              <p class="role smooth-item" id="roleEl" style="--d:3">UI/UX Designer &amp; Creative Thinker</p>
+              <p class="intro smooth-item" style="--d:4">Saya merancang produk digital yang indah, mudah dipakai, dan dibuat dengan tujuan yang jelas. Sekarang menerima proyek pertama dengan slot terbatas.</p>
+              <div class="actions smooth-item" style="--d:5">
+                <button type="button" class="btn btn-primary" data-slide="3">Diskusikan proyek
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <button type="button" class="btn btn-ghost" data-slide="1">Geser →</button>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="portrait reveal" data-speed="0.12">
-          <div class="disc"></div>
-          <label for="photo">
-            <div class="empty" id="emptyPhoto">
-              <span><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Klik untuk pasang foto Anda</span>
+      </section>
+
+      <!-- SLIDE 2: PROYEK -->
+      <section class="slide" data-index="1">
+        <div class="slide-inner wrap">
+          <div class="story-card">
+            <label class="photo-9-16" for="photo-1">
+              <img id="img-1" alt="Foto Proyek" hidden>
+              <div class="empty-photo" id="empty-1">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                <span>Klik pasang foto 9:16<br>(Proyek)</span>
+              </div>
+              <input type="file" id="photo-1" class="photo-input" data-slot="1" accept="image/*">
+            </label>
+
+            <div class="overlay-content">
+              <span class="badge smooth-item" style="--d:1">02 / PROYEK PILIHAN</span>
+              <h2 class="h2-display smooth-item" style="--d:2">Karya &amp;<br>Studi Kasus</h2>
+              <p class="muted smooth-item" style="--d:3">Studi kasus pertama sedang dikerjakan. Proyek Anda bisa menjadi salah satunya.</p>
+              
+              <div class="mini-cards smooth-item" style="--d:4">
+                <div class="mini-card">
+                  <b>01</b>
+                  <div><strong>Dashboard Aplikasi</strong><span>Coming soon · Q1 2027</span></div>
+                </div>
+                <div class="mini-card">
+                  <b>02</b>
+                  <div><strong>Website Produk</strong><span>Coming soon · Q1 2027</span></div>
+                </div>
+                <div class="mini-card highlight">
+                  <b>03</b>
+                  <div><strong>Proyek Anda?</strong><span>Slot terbuka sekarang</span></div>
+                </div>
+              </div>
             </div>
-            <img id="photoImg" alt="Foto profil" hidden>
-            <input type="file" id="photo" accept="image/*">
-          </label>
-          <div class="ring"></div>
+          </div>
         </div>
       </section>
-    </div>
 
-    <div class="band" id="proyek">
-      <div class="wrap section projects">
-        <div class="reveal">
-          <h2 class="h2">Proyek pilihan</h2>
-          <p class="muted">Studi kasus pertama sedang dikerjakan. Proyek Anda bisa menjadi salah satunya.</p>
-          <p style="margin-top:32px"><a href="#kontak" class="label" style="color:var(--gold-ink);text-decoration:none">Ambil slot proyek →</a></p>
-        </div>
-        <div class="cards">
-          <article class="card reveal" data-speed="0.03">
-            <div class="card-head"><b>01</b><div><strong>Segera hadir</strong><span>Dashboard aplikasi</span></div></div>
-            <div class="slot"><canvas class="feather"></canvas><p><strong>Coming soon</strong><span>Q1 2027</span></p></div>
-          </article>
-          <article class="card reveal" data-speed="0.06">
-            <div class="card-head"><b>02</b><div><strong>Segera hadir</strong><span>Website produk</span></div></div>
-            <div class="slot"><canvas class="feather"></canvas><p><strong>Coming soon</strong><span>Q1 2027</span></p></div>
-          </article>
-          <article class="card reveal" data-speed="0.09">
-            <div class="card-head"><b>03</b><div><strong>Slot terbuka</strong><span>Aplikasi mobile</span></div></div>
-            <div class="slot"><canvas class="feather"></canvas><p><strong>Proyek Anda?</strong><span>Tersedia sekarang</span></p></div>
-          </article>
-        </div>
-      </div>
-    </div>
+      <!-- SLIDE 3: KEAHLIAN -->
+      <section class="slide" data-index="2">
+        <div class="slide-inner wrap">
+          <div class="story-card">
+            <label class="photo-9-16" for="photo-2">
+              <img id="img-2" alt="Foto Keahlian" hidden>
+              <div class="empty-photo" id="empty-2">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M12 6v6l4 2"/></svg>
+                <span>Klik pasang foto 9:16<br>(Keahlian)</span>
+              </div>
+              <input type="file" id="photo-2" class="photo-input" data-slot="2" accept="image/*">
+            </label>
 
-    <div class="band">
-      <div class="wrap section split">
-        <div class="reveal">
-          <h2 class="h2">Keahlian &amp; alat</h2>
-          <ul class="skills">
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>User research<span class="bar"><i style="--w:90%"></i></span><em>90%</em></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20l8-8-4-4-8 8v4h4zM14 6l4 4"/></svg>UI / UX design<span class="bar"><i style="--w:95%"></i></span><em>95%</em></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>Prototyping<span class="bar"><i style="--w:85%"></i></span><em>85%</em></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Design systems<span class="bar"><i style="--w:90%"></i></span><em>90%</em></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16"/></svg>Visual design<span class="bar"><i style="--w:85%"></i></span><em>85%</em></li>
-          </ul>
-        </div>
-        <div class="reveal">
-          <h2 class="h2">Cara saya bekerja</h2>
-          <ol class="steps">
-            <li><b>1</b><strong>Pahami</strong><span>Ngobrol soal tujuan, pengguna, dan batas waktu Anda</span></li>
-            <li><b>2</b><strong>Rancang</strong><span>Wireframe, desain visual, lalu prototipe yang bisa dicoba</span></li>
-            <li><b>3</b><strong>Serahkan</strong><span>File rapi siap dikembangkan, plus revisi sampai pas</span></li>
-          </ol>
-          <blockquote class="quote">
-            <span class="q">“</span>
-            <div><p>Design is not just what it looks like and feels like. Design is how it works.</p><cite>Steve Jobs</cite></div>
-          </blockquote>
-        </div>
-      </div>
-    </div>
+            <div class="overlay-content">
+              <span class="badge smooth-item" style="--d:1">03 / KEAHLIAN &amp; PROSES</span>
+              <h2 class="h2-display smooth-item" style="--d:2">Keahlian<br>&amp; Alat</h2>
 
-    <div class="band" id="kontak">
-      <div class="wrap section connect">
-        <div class="reveal">
-          <h2 class="h2">Mari terhubung</h2>
-          <hr class="rule" style="margin:16px 0">
-          <p class="muted">Saat ini terbuka untuk proyek freelance dan posisi full-time. Biasanya membalas dalam 24 jam.</p>
+              <ul class="skills smooth-item" style="--d:3">
+                <li><span>UI / UX Design</span><span class="bar"><i style="--w:95%"></i></span><em>95%</em></li>
+                <li><span>User Research</span><span class="bar"><i style="--w:90%"></i></span><em>90%</em></li>
+                <li><span>Design Systems</span><span class="bar"><i style="--w:90%"></i></span><em>90%</em></li>
+                <li><span>Prototyping</span><span class="bar"><i style="--w:85%"></i></span><em>85%</em></li>
+              </ul>
+
+              <div class="steps-row smooth-item" style="--d:4">
+                <div><b>01</b><span>Pahami</span></div>
+                <div><b>02</b><span>Rancang</span></div>
+                <div><b>03</b><span>Serahkan</span></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <ul class="contacts reveal">
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-            <div><span class="label">Email</span><div class="v"><span id="emailEl">halo@namaanda.com</span><button type="button" id="copyBtn">Salin</button></div></div></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
-            <div><span class="label">Website</span><div class="v" id="webEl">namaanda.com</div></div></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-            <div><span class="label">Lokasi</span><div class="v" id="locEl">Indonesia · kerja remote</div></div></li>
-        </ul>
-        <a class="cta reveal" id="ctaEl" href="mailto:halo@namaanda.com?subject=Diskusi%20proyek">
-          <span>Mari bangun<br>sesuatu yang hebat<br>bersama</span>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="wrap"><footer><span class="label">© 2026 <span id="footName">Nama Anda</span></span><span class="label">Terbang lebih tinggi</span></footer></div>
+      </section>
+
+      <!-- SLIDE 4: KONTAK -->
+      <section class="slide" data-index="3">
+        <div class="slide-inner wrap">
+          <div class="story-card">
+            <label class="photo-9-16" for="photo-3">
+              <img id="img-3" alt="Foto Kontak" hidden>
+              <div class="empty-photo" id="empty-3">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M4 9l8 5 8-5"/></svg>
+                <span>Klik pasang foto 9:16<br>(Kontak)</span>
+              </div>
+              <input type="file" id="photo-3" class="photo-input" data-slot="3" accept="image/*">
+            </label>
+
+            <div class="overlay-content">
+              <span class="badge smooth-item" style="--d:1">04 / MARI TERHUBUNG</span>
+              <h2 class="h2-display smooth-item" style="--d:2">Bangun<br>Sesuatu Hebat</h2>
+              <p class="muted smooth-item" style="--d:3">Terbuka untuk proyek freelance dan posisi full-time. Balasan dalam 24 jam.</p>
+
+              <ul class="contacts smooth-item" style="--d:4">
+                <li><span class="label">Email:</span> <strong id="emailEl">halo@namaanda.com</strong> <button type="button" id="copyBtn">Salin</button></li>
+                <li><span class="label">Web:</span> <strong id="webEl">namaanda.com</strong></li>
+                <li><span class="label">Lokasi:</span> <strong id="locEl">Indonesia · Remote</strong></li>
+              </ul>
+
+              <div class="actions smooth-item" style="--d:5">
+                <a class="btn btn-primary" id="ctaEl" href="mailto:halo@namaanda.com?subject=Diskusi%20proyek">
+                  Kirim Email Sekarang
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <footer class="bottom-bar wrap">
+    <span class="label">© 2026 <span id="footName">Nama Anda</span></span>
+    <span class="swipe-hint">← Geser layar atau gunakan tombol atas →</span>
+    <div class="dots" id="dots">
+      <button type="button" class="dot active" data-slide="0" aria-label="Slide 1"></button>
+      <button type="button" class="dot" data-slide="1" aria-label="Slide 2"></button>
+      <button type="button" class="dot" data-slide="2" aria-label="Slide 3"></button>
+      <button type="button" class="dot" data-slide="3" aria-label="Slide 4"></button>
+    </div>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
