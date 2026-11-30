@@ -1,151 +1,127 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sahban Nurizzky Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;600&display=swap">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Portofolio Elang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="bg" aria-hidden="true">
-  <div class="bg-follow" id="bgFollow"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-</div>
+  <canvas id="sky" aria-hidden="true"></canvas>
 
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="logo" aria-label="Sahban Nurizzky, kembali ke atas">Banz<span>.</span></a>
-    <nav class="nav-links" aria-label="Navigasi utama">
-      <a href="#work">Karya</a>
-      <a href="#about">Tentang</a>
-      <a href="#contact" class="pill">Hubungi</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <section class="hero intro" id="top">
-    <div class="wrap hero-grid">
-     <div class="hero-text">
-      <p class="label status fade" style="--d:0ms"><span class="dot"></span>Web Developer · Garut · tersedia mulai Januari 2027</p>
-      <h1>
-        <span class="line"><span>Portfolio Sahban</span></span>
-        <span class="line"><span>Si tampan dan jenius</span></span>
-        <span class="line"><span class="grad">sayang nya jomblo.</span></span>
-      </h1>
-      <p class="hero-sub fade">Saya sahban, frontend engineer yang membangun produk web dengan Next.js dan TypeScript. Fokus saya: performa yang terukur, detail visual, dan motion yang membantu pengguna, bukan mengganggu.</p>
-      <div class="cta fade" style="--d:420ms">
-        <a href="#work" class="btn primary">Lihat karya
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-        </a>
-        <a href="#contact" class="btn">Hubungi saya</a>
-      </div>
-      <div class="hero-meta fade" style="--d:540ms">
-        <div><b>6 tahun</b><span class="label">berlajar frontend</span></div>
-        <div><b>13+</b><span class="label">produk dirilis</span></div>
-        <div><b>98</b><span class="label">rata-rata skor Lighthouse</span></div>
-      </div>
-     </div>
-      <figure class="photo fade" style="--d:200ms">
-        <div class="photo-frame" data-speed="0.08">
-          <!-- Ganti src dengan foto Anda (rasio 4:5, misalnya 800x1000 px) -->
-          <img src="foto.jpg" alt="Sahban" style="width:100%;height:100%;object-fit:cover">
-        </div>
-        <figcaption class="photo-chip" data-speed="0.18"><span class="label">Sedang mengerjakan</span><b>Dompetin Business</b></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec" id="work" aria-labelledby="work-title">
+  <main>
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <p class="label">Karya pilihan · 2024–2026</p>
-          <h2 id="work-title">Proyek yang bakal saya kembangkan</h2>
-        </div>
-        <p>Empat studi kasus contoh. Klik kartu untuk melihat masalah, peran, dan hasilnya.</p>
-      </div>
-      <div class="grid" id="grid"></div>
-    </div>
-  </section>
+      <header class="top">
+        <span class="label">Merancang pengalaman digital<br>yang bermakna</span>
+        <a class="mark" href="#top" id="mark" aria-label="Kembali ke atas">N<i></i>A</a>
+        <span class="label">Portofolio<br>2026</span>
+      </header>
 
-  <section class="sec about" id="about" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <figure class="portrait reveal" style="margin:0">
-        <img src="foto-about.jpg" alt="Sahban Nurizkki" style="width:100%;height:100%;object-fit:cover">
-        <figcaption class="label cap"></figcaption>
-      </figure>
-      <div class="about-copy">
+      <section class="hero" id="top">
+        <div data-speed="-0.08">
+          <h1 class="name reveal" id="nameEl">Nama<br>Anda</h1>
+          <p class="role reveal" id="roleEl">UI/UX Designer &amp; Creative Thinker</p>
+          <p class="intro reveal">Saya merancang produk digital yang indah, mudah dipakai, dan dibuat dengan tujuan yang jelas. Sekarang menerima proyek pertama dengan slot terbatas.</p>
+          <div class="actions reveal">
+            <a class="btn btn-primary" href="#kontak">Diskusikan proyek Anda
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="#proyek">Lihat proyek</a>
+          </div>
+        </div>
+        <div class="portrait reveal" data-speed="0.12">
+          <div class="disc"></div>
+          <label for="photo">
+            <div class="empty" id="emptyPhoto">
+              <span><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Klik untuk pasang foto Anda</span>
+            </div>
+            <img id="photoImg" alt="Foto profil" hidden>
+            <input type="file" id="photo" accept="image/*">
+          </label>
+          <div class="ring"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="band" id="proyek">
+      <div class="wrap section projects">
         <div class="reveal">
-          <p class="label">Tentang</p>
-          <h2 id="about-title" style="font-size:clamp(32px,4.4vw,48px);margin:10px 0 28px">Saya, Sahban Nurizzky</h2>
+          <h2 class="h2">Proyek pilihan</h2>
+          <p class="muted">Studi kasus pertama sedang dikerjakan. Proyek Anda bisa menjadi salah satunya.</p>
+          <p style="margin-top:32px"><a href="#kontak" class="label" style="color:var(--gold-ink);text-decoration:none">Ambil slot proyek →</a></p>
         </div>
-        <div class="skills reveal">
-          <div><h3>Frontend</h3><ul><li>Next.js, React</li><li>TypeScript</li><li>Tailwind CSS</li></ul></div>
-          <div><h3>Desain</h3><ul><li>Figma</li><li>Design system</li><li>Motion UI</li></ul></div>
-          <div><h3>Alat</h3><ul><li>Vercel</li><li>Playwright</li><li>Storybook</li></ul></div>
-        </div>
-        <div class="timeline reveal" id="timeline">
-          <span class="progress" id="tlProgress" aria-hidden="true"></span>
-          <div class="tl-item"><p class="yr">2023 – sekarang</p><h3>SMPN2 CIKAJANG · Sekolah tertinggi saat ini</h3><p>mempelajari ilmu pengetahuan dan dasar teknik informatika.</p></div>
-          <div class="tl-item"><p class="yr">2015 – 2023</p><h3>Sdn 3 Cibodad </h3><p> mempelajari dasar semua ilmu.</p></div>
-          <div class="tl-item"><p class="yr">2014 – 2015</p><h3>Tk Ra albajuri</h3><p>pasti kalian tau.</p></div>
+        <div class="cards">
+          <article class="card reveal" data-speed="0.03">
+            <div class="card-head"><b>01</b><div><strong>Segera hadir</strong><span>Dashboard aplikasi</span></div></div>
+            <div class="slot"><canvas class="feather"></canvas><p><strong>Coming soon</strong><span>Q1 2027</span></p></div>
+          </article>
+          <article class="card reveal" data-speed="0.06">
+            <div class="card-head"><b>02</b><div><strong>Segera hadir</strong><span>Website produk</span></div></div>
+            <div class="slot"><canvas class="feather"></canvas><p><strong>Coming soon</strong><span>Q1 2027</span></p></div>
+          </article>
+          <article class="card reveal" data-speed="0.09">
+            <div class="card-head"><b>03</b><div><strong>Slot terbuka</strong><span>Aplikasi mobile</span></div></div>
+            <div class="slot"><canvas class="feather"></canvas><p><strong>Proyek Anda?</strong><span>Tersedia sekarang</span></p></div>
+          </article>
         </div>
       </div>
     </div>
-  </section>
 
-  <section class="sec contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <p class="label reveal">Kontak</p>
-      <h2 id="contact-title" class="reveal">Punya proyek atau posisi yang cocok? Mari bicara.</h2>
-      <div class="email-row reveal">
-        <span class="email" id="email">nurizkisahban5@gmail.com</span>
-        <button class="btn primary magnetic" id="copyBtn" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Salin email
-        </button>
-      </div>
-      <p class="toast" id="toast" role="status" aria-live="polite"></p>
-      <div class="socials reveal">
-        <a class="pill" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="pill" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="pill" href="https://dribbble.com/" target="_blank" rel="noopener">Dribbble ↗</a>
+    <div class="band">
+      <div class="wrap section split">
+        <div class="reveal">
+          <h2 class="h2">Keahlian &amp; alat</h2>
+          <ul class="skills">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>User research<span class="bar"><i style="--w:90%"></i></span><em>90%</em></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20l8-8-4-4-8 8v4h4zM14 6l4 4"/></svg>UI / UX design<span class="bar"><i style="--w:95%"></i></span><em>95%</em></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>Prototyping<span class="bar"><i style="--w:85%"></i></span><em>85%</em></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Design systems<span class="bar"><i style="--w:90%"></i></span><em>90%</em></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16"/></svg>Visual design<span class="bar"><i style="--w:85%"></i></span><em>85%</em></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <h2 class="h2">Cara saya bekerja</h2>
+          <ol class="steps">
+            <li><b>1</b><strong>Pahami</strong><span>Ngobrol soal tujuan, pengguna, dan batas waktu Anda</span></li>
+            <li><b>2</b><strong>Rancang</strong><span>Wireframe, desain visual, lalu prototipe yang bisa dicoba</span></li>
+            <li><b>3</b><strong>Serahkan</strong><span>File rapi siap dikembangkan, plus revisi sampai pas</span></li>
+          </ol>
+          <blockquote class="quote">
+            <span class="q">“</span>
+            <div><p>Design is not just what it looks like and feels like. Design is how it works.</p><cite>Steve Jobs</cite></div>
+          </blockquote>
+        </div>
       </div>
     </div>
-  </section>
-</main>
 
-<footer>
-  <div class="wrap">
-    <span class="label">© 2026 Sahban Nurizkky</span>
-    <span class="label" id="clock">Garut, WIB</span>
-    <a href="#top" class="label">Kembali ke atas ↑</a>
-  </div>
-</footer>
-
-<dialog id="dlg" aria-labelledby="dlgTitle" data-lenis-prevent>
-  <button class="close" id="dlgClose" type="button" aria-label="Tutup">✕</button>
-  <div class="dlg-thumb" id="dlgThumb"></div>
-  <div class="dlg-body">
-    <div>
-      <p class="label" id="dlgMeta"></p>
-      <h2 id="dlgTitle" style="margin-top:6px"></h2>
+    <div class="band" id="kontak">
+      <div class="wrap section connect">
+        <div class="reveal">
+          <h2 class="h2">Mari terhubung</h2>
+          <hr class="rule" style="margin:16px 0">
+          <p class="muted">Saat ini terbuka untuk proyek freelance dan posisi full-time. Biasanya membalas dalam 24 jam.</p>
+        </div>
+        <ul class="contacts reveal">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <div><span class="label">Email</span><div class="v"><span id="emailEl">halo@namaanda.com</span><button type="button" id="copyBtn">Salin</button></div></div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+            <div><span class="label">Website</span><div class="v" id="webEl">namaanda.com</div></div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <div><span class="label">Lokasi</span><div class="v" id="locEl">Indonesia · kerja remote</div></div></li>
+        </ul>
+        <a class="cta reveal" id="ctaEl" href="mailto:halo@namaanda.com?subject=Diskusi%20proyek">
+          <span>Mari bangun<br>sesuatu yang hebat<br>bersama</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="wrap"><footer><span class="label">© 2026 <span id="footName">Nama Anda</span></span><span class="label">Terbang lebih tinggi</span></footer></div>
     </div>
-    <dl>
-      <dt>Masalah</dt><dd id="dlgProblem"></dd>
-      <dt>Peran</dt><dd id="dlgRole"></dd>
-      <dt>Proses</dt><dd id="dlgProcess"></dd>
-    </dl>
-    <div class="results" id="dlgResults"></div>
-    <p class="label">Contoh studi kasus. Ganti dengan proyek Anda sendiri.</p>
-  </div>
-</dialog>
+  </main>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
