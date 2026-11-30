@@ -108,7 +108,6 @@ let startX = 0;
 let currentTranslate = 0;
 
 viewport.addEventListener("pointerdown", (e) => {
-  // Jangan mulai drag jika mengklik tombol atau input file
   if (e.target.closest("button, a, label")) return;
   isDragging = true;
   startX = e.clientX;
@@ -128,7 +127,7 @@ addEventListener("pointerup", (e) => {
   if (!isDragging) return;
   isDragging = false;
   const diff = e.clientX - startX;
-  const threshold = 50; // minimal geser 50px untuk pindah bagian
+  const threshold = 50;
 
   if (diff < -threshold && currentIndex < totalSlides - 1) {
     goToSlide(currentIndex + 1);
@@ -186,7 +185,6 @@ const eagles = [
 function eagle(x, y, s, flap, tilt) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.scale(s, s);
   
-  // Aura cahaya merah-kuning di sekitar elang
   const glow = ctx.createRadialGradient(0, 0, 8, 0, 0, 75);
   glow.addColorStop(0, "rgba(255, 196, 0, 0.28)");
   glow.addColorStop(0.5, "rgba(217, 30, 42, 0.14)");
@@ -199,7 +197,7 @@ function eagle(x, y, s, flap, tilt) {
     const wingGrad = ctx.createLinearGradient(0, 0, tipX, tipY);
     wingGrad.addColorStop(0, isFar ? "#1a0808" : "#380d11");
     wingGrad.addColorStop(0.65, isFar ? "#0d0505" : "#8f111b");
-    wingGrad.addColorStop(1, "#ffc400"); // Ujung sayap kuning emas
+    wingGrad.addColorStop(1, "#ffc400");
 
     ctx.fillStyle = wingGrad; 
     ctx.beginPath();
@@ -216,7 +214,6 @@ function eagle(x, y, s, flap, tilt) {
 
   wing(flap * 0.82 - 0.06, true);
 
-  // Ekor
   const tailGrad = ctx.createLinearGradient(-34, 0, -62, 0);
   tailGrad.addColorStop(0, "#7a0c14");
   tailGrad.addColorStop(0.75, "#ffc400");
@@ -224,22 +221,18 @@ function eagle(x, y, s, flap, tilt) {
   ctx.beginPath();
   ctx.moveTo(-34, -4); ctx.lineTo(-62, -12); ctx.quadraticCurveTo(-66, 0, -62, 12); ctx.lineTo(-34, 5); ctx.fill();
 
-  // Badan hitam-merah
   const bodyGrad = ctx.createRadialGradient(0, 0, 4, 0, 0, 40);
   bodyGrad.addColorStop(0, "#a8131e");
   bodyGrad.addColorStop(1, "#0d0606");
   ctx.fillStyle = bodyGrad; 
   ctx.beginPath(); ctx.ellipse(0, 0, 40, 12, 0, 0, Math.PI * 2); ctx.fill();
 
-  // Kepala putih-emas
   ctx.fillStyle = "#fff9eb"; 
   ctx.beginPath(); ctx.ellipse(36, -3, 14, 10, -0.2, 0, Math.PI * 2); ctx.fill();
 
-  // Mata merah menyala
   ctx.fillStyle = "#d91e2a";
   ctx.beginPath(); ctx.arc(38, -5, 2.3, 0, Math.PI * 2); ctx.fill();
 
-  // Paruh kuning emas
   ctx.fillStyle = "#ffc400"; 
   ctx.beginPath(); 
   ctx.moveTo(46, -7); 
@@ -257,7 +250,6 @@ function frame(now) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, W, H);
 
-  // Latar belakang Hitam Pekat dengan bias Merah di tengah
   const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, Math.max(W, H) * 0.85);
   bgGrad.addColorStop(0, "#24090c");
   bgGrad.addColorStop(0.55, "#0f0606");
@@ -265,7 +257,6 @@ function frame(now) {
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
-  // Partikel bara merah dan kuning
   for (const p of particles) {
     p.y -= p.speedY * dt * 15;
     if (p.y < 0) p.y = 1;
